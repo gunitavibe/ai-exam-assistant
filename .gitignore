@@ -226,3 +226,5 @@ logs.txt
 
 # Env
 .env
+__pycache__/
+*.pyc
