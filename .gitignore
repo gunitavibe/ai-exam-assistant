@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# LLM models (IMPORTANT)
+*.gguf
+models/
+
+# Logs
+logs.txt
+*.log
+
+# Env
+.env
