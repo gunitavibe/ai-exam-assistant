@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam AI Assistant</title>
+</head>
+<body>
+
+<h2>Exam AI Assistant</h2>
+
+<input type="text" id="question" placeholder="Enter your question">
+<select id="marks">
+    <option value="2">2 Marks</option>
+    <option value="5">5 Marks</option>
+    <option value="10">10 Marks</option>
+</select>
+
+<button onclick="askQuestion()">Ask</button>
+
+<p id="result"></p>
+
+<script>
+async function askQuestion() {
+    document.getElementById("result").innerText = "Generating...";
+
+    const question = document.getElementById("question").value;
+    const marks = document.getElementById("marks").value;
+
+    const response = await fetch("http://127.0.0.1:8000/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            question: question,
+            marks: parseInt(marks)
+        })
+    });
+
+    const data = await response.json();
+    document.getElementById("result").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
